@@ -1,0 +1,33 @@
+USE northwind
+
+
+CALL sp_CrearProducto('Yuca', 2, 12, 'Bulto 100 kl', 112.99);
+
+
+
+SELECT * FROM products
+
+SELECT * FROM products
+WHERE productid = 85
+
+DELIMITER //
+CREATE PROCEDURE sp_CrearEmpleado(
+IN E_Apellido VARCHAR(15),
+IN E_Nombre VARCHAR(15),
+IN E_FechaCumple DATETIME,
+IN E_Foto VARCHAR (25),
+IN E_Notas VARCHAR (1024)
+)
+BEGIN 
+	INSERT INTO employees (FirstName, LastName, BirthDate, photo, notes) 
+	VALUES (E_Apellido,E_Nombre,E_FechaCumple,E_Foto,E_Notas);
+	
+	SELECT LAST_INSERT_ID() AS NuevoEmployeeID;
+END //
+DELIMITER ;	
+
+CALL sp_CrearEmpleado ('Carlos', 'Gomez', '2002-12-2', 'img/data/usuario.jpg', 'El empleado es nuevo');
+
+
+SELECT * FROM employees
+
